@@ -42,7 +42,7 @@ if prompt := st.chat_input("Escribe tu mensaje..."):
     with st.spinner("Generando respuesta..."):
         try:
             response = client.chat.completions.create(
-                model="llama3-70b-8192",
+                model="llama-3.1-8b-instant",
                 messages=st.session_state["messages"]
             )
             answer = response.choices[0].message.content
@@ -60,3 +60,4 @@ if prompt := st.chat_input("Escribe tu mensaje..."):
 if st.sidebar.button("🧹 Limpiar conversación"):
     st.session_state["messages"] = []
     st.experimental_rerun()
+
